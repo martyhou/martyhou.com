@@ -505,6 +505,17 @@ footer.copy a{color:#111;font-weight:700;font-size:14px;cursor:pointer;text-deco
 .post-body.clamp.cutmode > *,.post-body.clamp.cutmode > :first-child,.post-body.clamp.cutmode > .bg:first-child + *{display:block;-webkit-line-clamp:unset;overflow:visible;margin-bottom:.8em}
 .post-body.clamp.cutmode > .cut{margin-bottom:0}
 .post-body.clamp.cutmode > .cut ~ *{display:none}
+
+/* v50：電腦版案例左右並排（縮圖左、文字右） */
+@media (min-width:901px){
+  [data-page="long"] .feedw{max-width:1000px}
+  .feed .post{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto auto auto auto auto 1fr;column-gap:28px;padding:20px 24px 20px 20px}
+  .feed .post > *{grid-column:2;min-width:0}
+  .feed .post > .thumb,.feed .post.has-foot > .thumb{grid-column:1;grid-row:1 / 7;align-self:start;margin:0;border-radius:4px}
+  .feed .post .thumb + .post-body{margin-top:0}
+  .feed .post .more{margin-bottom:0;justify-self:start;text-align:left}
+  .feed .post > .post-foot{justify-self:start}
+}
 </style>
 </head>
 <body>
@@ -870,7 +881,8 @@ footer.copy a{color:#111;font-weight:700;font-size:14px;cursor:pointer;text-deco
     show(a.getAttribute('data-go'),a.getAttribute('data-t'),true);
   });
   var h=(location.hash||'').replace('#','').split(':');
-  if(['deep','home','long','common','refer','about'].indexOf(h[0])>-1){show(h[0],h[1],false);}else{show('home',null,false);}
+  if(/^c-/.test(h[0])&&document.getElementById(h[0])){show('long',h[0],false);}
+  else if(['deep','home','long','common','refer','about'].indexOf(h[0])>-1){show(h[0],h[1],false);}else{show('home',null,false);}
 })();
 document.querySelectorAll('button[data-copy]').forEach(function(b){
   b.addEventListener('click',function(){
