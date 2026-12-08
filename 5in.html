@@ -195,6 +195,13 @@ dialog::backdrop{background:rgba(8,9,11,.88)}
 }
 [hidden]{display:none!important}
 </style>
+<!-- 分析程式：Google tag（內含 GA4 G-53ZBPEY87J） -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHT9N49G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -529,6 +536,31 @@ document.addEventListener('keydown',function(e){
   else if(k==='Home'){go(0);e.preventDefault();}
   else if(k==='End'){go(slides.length-1);e.preventDefault();}
 });
+</script>
+<script>
+/* 分析：記錄按 LINE、按 Email、播影片。Plausible 或 GA4 有載入才送，都沒載入就什麼都不做。 */
+(function(){
+  function send(pName,gName,props){
+    try{
+      if(window.plausible){window.plausible(pName,{props:props});}
+      else if(window.gtag){window.gtag('event',gName,props);}
+    }catch(e){}
+  }
+  function title(el){
+    if(el.getAttribute('data-title'))return el.getAttribute('data-title');
+    var t=el.querySelector&&el.querySelector('.t');if(t)return t.textContent;
+    var art=el.closest&&el.closest('article');var h=art&&art.querySelector('h3');if(h)return h.textContent;
+    return el.getAttribute('aria-label')||el.getAttribute('href')||'';
+  }
+  document.addEventListener('click',function(ev){
+    var el=ev.target.closest?ev.target.closest('a[href],button[data-yt],button.film[data-id]'):null;if(!el)return;
+    if(el.id==='lb-yt'||el.id==='lbYt')return;
+    var h=el.getAttribute('href')||'';
+    if(/^mailto:/i.test(h)){send('Contact Email','contact_email',{page:location.pathname});}
+    else if(/line\.me\//i.test(h)){send('Contact LINE','contact_line',{page:location.pathname});}
+    else if(el.getAttribute('data-yt')||el.getAttribute('data-id')||/youtu\.?be/i.test(h)){send('Play Video','play_video',{title:title(el).replace(/\s+/g,' ').trim().slice(0,90)});}
+  },true);
+})();
 </script>
 </body>
 </html>

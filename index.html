@@ -544,6 +544,13 @@ footer.copy a{color:#111;font-weight:700;font-size:14px;cursor:pointer;text-deco
   .feed .post > .lead{margin-top:0}
 }
 </style>
+<!-- 分析程式：Google tag（內含 GA4 G-53ZBPEY87J） -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHT9N49G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 
@@ -807,7 +814,7 @@ footer.copy a{color:#111;font-weight:700;font-size:14px;cursor:pointer;text-deco
 <section class="contactband"><div class="wrap">
   <h2 class="fade">聯絡</h2>
   <p class="fade" style="margin:6px 0 0">我在台北市和新北市。Email 優先。</p>
-  <p class="fade" style="margin:6px 0 0">第一次聯絡，直接告訴我要做什麼、給誰看、大概什麼時候要，就可以了。</p>
+  <p class="fade" style="margin:6px 0 0">第一次聯絡，直接告訴我要做什麼、給誰看、大概什麼時候要，還有是誰介紹的或怎麼找到我，就可以了。</p>
   <div class="clist fade">
     <a href="mailto:martyhou@martyhou.com"><small>EMAIL</small><b>martyhou@martyhou.com</b></a>
     <a href="https://line.me/ti/p/~martyhou" target="_blank" rel="noopener"><small>LINE</small><b>martyhou</b></a>
@@ -975,6 +982,31 @@ document.querySelectorAll('.heroshot .play').forEach(function(b){
     b.replaceWith(f);
   });
 });
+</script>
+<script>
+/* 分析：記錄按 LINE、按 Email、播影片。Plausible 或 GA4 有載入才送，都沒載入就什麼都不做。 */
+(function(){
+  function send(pName,gName,props){
+    try{
+      if(window.plausible){window.plausible(pName,{props:props});}
+      else if(window.gtag){window.gtag('event',gName,props);}
+    }catch(e){}
+  }
+  function title(el){
+    if(el.getAttribute('data-title'))return el.getAttribute('data-title');
+    var t=el.querySelector&&el.querySelector('.t');if(t)return t.textContent;
+    var art=el.closest&&el.closest('article');var h=art&&art.querySelector('h3');if(h)return h.textContent;
+    return el.getAttribute('aria-label')||el.getAttribute('href')||'';
+  }
+  document.addEventListener('click',function(ev){
+    var el=ev.target.closest?ev.target.closest('a[href],button[data-yt],button.film[data-id]'):null;if(!el)return;
+    if(el.id==='lb-yt'||el.id==='lbYt')return;
+    var h=el.getAttribute('href')||'';
+    if(/^mailto:/i.test(h)){send('Contact Email','contact_email',{page:location.pathname});}
+    else if(/line\.me\//i.test(h)){send('Contact LINE','contact_line',{page:location.pathname});}
+    else if(el.getAttribute('data-yt')||el.getAttribute('data-id')||/youtu\.?be/i.test(h)){send('Play Video','play_video',{title:title(el).replace(/\s+/g,' ').trim().slice(0,90)});}
+  },true);
+})();
 </script>
 </body>
 </html>

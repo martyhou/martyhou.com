@@ -571,6 +571,13 @@ footer.copy a{white-space:nowrap}
 }
 
 </style>
+<!-- 分析程式：Google tag（內含 GA4 G-53ZBPEY87J） -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHT9N49G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 
@@ -834,7 +841,7 @@ footer.copy a{white-space:nowrap}
 <section class="contactband"><div class="wrap">
   <h2 class="fade">Contact</h2>
   <p class="fade" style="margin:6px 0 0">I am based in Taipei and New Taipei. Email is best.</p>
-  <p class="fade" style="margin:6px 0 0">For a first message, just tell me what you need, who it&#8217;s for, and roughly when you need it.</p>
+  <p class="fade" style="margin:6px 0 0">For a first message, just tell me what you need, who it&#8217;s for, roughly when you need it, and who referred you or how you found me.</p>
   <div class="clist fade">
     <a href="mailto:martyhou@martyhou.com"><small>EMAIL</small><b>martyhou@martyhou.com</b></a>
     <a href="https://line.me/ti/p/~martyhou" target="_blank" rel="noopener"><small>LINE</small><b>martyhou</b></a>
@@ -1002,6 +1009,31 @@ document.querySelectorAll('.heroshot .play').forEach(function(b){
     b.replaceWith(f);
   });
 });
+</script>
+<script>
+/* 分析：記錄按 LINE、按 Email、播影片。Plausible 或 GA4 有載入才送，都沒載入就什麼都不做。 */
+(function(){
+  function send(pName,gName,props){
+    try{
+      if(window.plausible){window.plausible(pName,{props:props});}
+      else if(window.gtag){window.gtag('event',gName,props);}
+    }catch(e){}
+  }
+  function title(el){
+    if(el.getAttribute('data-title'))return el.getAttribute('data-title');
+    var t=el.querySelector&&el.querySelector('.t');if(t)return t.textContent;
+    var art=el.closest&&el.closest('article');var h=art&&art.querySelector('h3');if(h)return h.textContent;
+    return el.getAttribute('aria-label')||el.getAttribute('href')||'';
+  }
+  document.addEventListener('click',function(ev){
+    var el=ev.target.closest?ev.target.closest('a[href],button[data-yt],button.film[data-id]'):null;if(!el)return;
+    if(el.id==='lb-yt'||el.id==='lbYt')return;
+    var h=el.getAttribute('href')||'';
+    if(/^mailto:/i.test(h)){send('Contact Email','contact_email',{page:location.pathname});}
+    else if(/line\.me\//i.test(h)){send('Contact LINE','contact_line',{page:location.pathname});}
+    else if(el.getAttribute('data-yt')||el.getAttribute('data-id')||/youtu\.?be/i.test(h)){send('Play Video','play_video',{title:title(el).replace(/\s+/g,' ').trim().slice(0,90)});}
+  },true);
+})();
 </script>
 </body>
 </html>
