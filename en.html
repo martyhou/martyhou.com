@@ -143,6 +143,17 @@ p{margin:0 0 1.1em}
 
 .about{display:grid;grid-template-columns:132px 1fr;gap:30px;align-items:start}
 .about img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:14px;font-weight:400;font-size:20px}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 0 18px}
+.faq .a p{margin:0 0 .8em}
+.faq .a p:last-child{margin-bottom:0}
+.faq .a ul{margin:0 0 .8em;padding-left:1.2em}
+.faq .a li{margin:.2em 0}
 ul.plain{list-style:none;padding:0;margin:18px 0 0}
 ul.plain li{padding:12px 0;border-bottom:1px solid var(--line)}
 ul.plain li:first-child{border-top:1px solid var(--line)}
@@ -586,6 +597,7 @@ footer.copy a{white-space:nowrap}
   <div class="toplinks">
     <a data-go="long">Brand Documentaries</a>
     <a data-go="common">Commercial &amp; Events</a>
+    <a data-go="faq">FAQ</a>
     <a data-go="about">About / Contact</a>
     <a class="langsw" data-lang="index.html" lang="zh-Hant">正體中文</a>
   </div>
@@ -803,6 +815,67 @@ footer.copy a{white-space:nowrap}
 
 </div>
 
+<!-- ================= 常見問題 ================= -->
+<div data-page="faq" hidden>
+
+<div class="pagehead"><div class="wrap narrow">
+  <a class="back" data-go="home">← Home</a>
+  <h1>FAQ</h1>
+</div></div>
+
+<section style="border-top:0"><div class="wrap narrow">
+  <h2 class="fade">Brand documentaries</h2>
+  <div class="faq fade" style="margin-top:22px">
+    <details><summary>What is a brand documentary, and what is it for?</summary><div class="a">
+<p>A brand documentary uses the craft of documentary film to let people witness what a brand stands for. It films real people and things that really happened. Nothing acted, nothing rehearsed: the brand stays in the background and the story comes first. And a brand here isn&#8217;t only a company. A school, a foundation, a project or a single person can be one too.</p>
+<p>Its purpose is to help people see what you care about and why you do things the way you do. It isn&#8217;t selling a product. It helps people share your thinking, and then be willing to trust you and support you.</p>
+<p>Common uses:</p>
+<ul><li>Reporting a project&#8217;s results to managers, a board or sponsors</li><li>On your website, so first-time visitors understand you</li><li>Played before a talk, briefing or launch</li><li>Sent ahead of a proposal or a first meeting</li><li>Shown at a screening, or cut into shorts for social media</li><li>Recruiting, so new people know what kind of team you are</li></ul>
+<p>Being willing to show others what you are really like is, in the end, a sign of confidence in what you do.</p>
+    </div></details>
+    <details><summary>Who gets filmed? Do I have to be on camera?</summary><div class="a">
+<p>It doesn&#8217;t have to be anyone in particular. The subject doesn&#8217;t even have to be a person; it can be something that happens.</p>
+<p>What matters is whether it says what the brand wants to say, and says it well. So first we work out what needs saying, then find the person or the moment best suited to say it.</p>
+<p>You don&#8217;t have to be on camera. If in the end it&#8217;s you we film, that&#8217;s because you happen to be the best one to say it.</p>
+    </div></details>
+    <details><summary>What if I need to be on camera, but I&#8217;m not good at talking?</summary><div class="a">
+<p>No script to memorise, and no need to sound polished.</p>
+<p>We just talk. I&#8217;ll ask lots of questions, and you answer the way you normally would. Getting it wrong, getting stuck, starting over: none of that matters. I&#8217;ll take care of it in the edit.</p>
+<p>For a lot of people, the line that really moves an audience comes out when they&#8217;ve been talking long enough to forget the camera.</p>
+    </div></details>
+    <details><summary>The content isn&#8217;t worked out yet, time is short, and there&#8217;s not much to film. Can it still be done?</summary><div class="a">
+<p>Come and talk to me first.</p>
+<p>Less-than-ideal conditions are common. <a class="go" data-go="long" data-t="c-sun">The content still being worked out</a>, <a class="go" data-go="long" data-t="c-axiu">only two hours to film</a>, <a class="go" data-go="long" data-t="c-sang">a single event to work from</a>: I&#8217;ve been through all of these.</p>
+<p>In those cases I first ask exactly who you most want to know what, then go find leads. Very often, what really happens turns out better than the original plan.</p>
+<p>Whether it can be done, I&#8217;ll tell you honestly once we&#8217;ve talked.</p>
+    </div></details>
+    <details><summary>Can a brand documentary be cut into shorts?</summary><div class="a">
+<p>Yes. One main film can be cut into several short ones, each with its own job:</p>
+<ul><li>Building trust: one real, moving moment, so people who don&#8217;t know you yet start to like you.</li><li>Finding the right people: talk about a common problem, so the people who have it know you mean them.</li><li>Proving it works: a before and after, so people see that what you do really helps.</li><li>Making it less unfamiliar: show what the place is like, so people know what to expect before they come.</li><li>Fewer repeat questions: explain clearly what everyone asks, so you don&#8217;t have to start from scratch every time.</li></ul>
+    </div></details>
+  </div>
+</div></section>
+<section><div class="wrap narrow">
+  <h2 class="fade">General</h2>
+  <div class="faq fade" style="margin-top:22px">
+    <details><summary>What&#8217;s the process? How many rounds of changes?</summary><div class="a">
+<p>We talk first, then I write a one-page plan for you to approve, then we film and edit. Once it&#8217;s cut, you watch it and can ask for changes twice. After those, I deliver the film.</p>
+    </div></details>
+    <details><summary>Roughly how much does it cost, and how long does it take?</summary><div class="a">
+<p>It varies a lot, depending on how long and how deep the filming goes. <a class="go" data-go="long" data-t="c-axiu">The shortest took two hours of filming</a>, and <a class="go" data-go="long" data-t="c-art">the longest followed a project for three months</a>.</p>
+<p>If you have a budget in mind, just tell me, and I&#8217;ll tell you what that budget can do. The first conversation is free.</p>
+    </div></details>
+    <details><summary>How does payment work?</summary><div class="a">
+<p>A 50% deposit when we agree to work together, and the balance within one month of delivery. You can pay in cash, by bank transfer, or by a cheque payable on sight.</p>
+    </div></details>
+  </div>
+</div></section>
+<section class="cross"><div class="wrap narrow">
+  <a class="go fade" data-go="about" data-t="contact">Other questions? Just ask me →</a>
+</div></section>
+
+</div>
+
 <!-- ================= 關於 ================= -->
 <div data-page="about" hidden>
 
@@ -863,6 +936,7 @@ footer.copy a{white-space:nowrap}
   <a data-go="home">Home</a>
   <a data-go="long">Brand Documentaries</a>
   <a data-go="common">Commercial &amp; Events</a>
+  <a data-go="faq">FAQ</a>
   <a data-go="about">About / Contact</a>
   <a class="langsw" data-lang="index.html" lang="zh-Hant">正體中文</a>
 </div>
@@ -964,7 +1038,7 @@ footer.copy a{white-space:nowrap}
   });
   var h=(location.hash||'').replace('#','').split(':');
   if(/^c-/.test(h[0])&&document.getElementById(h[0])){show('long',h[0],false);}
-  else if(['deep','home','long','common','refer','about'].indexOf(h[0])>-1){show(h[0],h[1],false);}else{show('home',null,false);}
+  else if(['deep','home','long','common','refer','about','faq'].indexOf(h[0])>-1){show(h[0],h[1],false);}else{show('home',null,false);}
 })();
 document.querySelectorAll('button[data-copy]').forEach(function(b){
   b.addEventListener('click',function(){
