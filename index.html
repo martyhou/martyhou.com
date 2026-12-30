@@ -554,6 +554,24 @@ footer.copy a{color:#111;font-weight:700;font-size:14px;cursor:pointer;text-deco
   .feed .post > .thumb,.feed .post.has-foot > .thumb{grid-row:1 / 8}
   .feed .post > .lead{margin-top:0}
 }
+
+/* v53：主片底下一排小縮圖（同一案子的其他片子） */
+.media > .thumb{margin:6px -20px 0}
+.media > .thumb.has::before{background:none}
+.media > .thumb .cap,.media > .thumb .play{display:none}
+.extras{display:flex;align-items:flex-end;gap:8px;margin:10px 0 0}
+.extras .film{flex:none;width:124px}
+.extras .film.v{width:52px}
+.extras .th{aspect-ratio:16/9;border:0;border-radius:3px}
+.extras .film.v .th{aspect-ratio:9/16}
+.extras .film:hover img{transform:none;filter:brightness(1.08)}
+.extras span.lab{font-size:12.5px;line-height:1.5;color:#666;margin-left:4px}
+@media (max-width:760px){.media > .thumb{margin:6px -16px 0}}
+@media (min-width:901px){
+  .feed .post > .media{grid-column:1;grid-row:1 / 8;align-self:start}
+  .media > .thumb{margin:0;border-radius:4px}
+  .feed .post > .media ~ .lead{margin-top:0}
+}
 </style>
 <!-- 分析程式：Google tag（內含 GA4 G-53ZBPEY87J） -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHT9N49G"></script>
@@ -636,7 +654,8 @@ footer.copy a{color:#111;font-weight:700;font-size:14px;cursor:pointer;text-deco
 <article class="post fade" data-grp="proj" id="c-npm">
   <div class="tags"><span class="tag">專案紀錄・院內播放</span></div>
   <header class="post-h"><div><h3>故宮｜新住民文化導覽課程紀錄片</h3><span>國立故宮博物院委託｜2019 年開拍，2023 年上架</span></div></header>
-  <a class="thumb has t-d" href="https://www.youtube.com/watch?v=0tPH7QwCmfE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0tPH7QwCmfE/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0tPH7QwCmfE/hqdefault.jpg'" alt="故宮｜新住民文化導覽課程紀錄片" loading="lazy" decoding="async"><span class="cap">看片子｜故宮 新住民文化導覽課程紀錄片</span><span class="play">▶</span></a>
+  <div class="media"><a class="thumb has t-d" href="https://www.youtube.com/watch?v=0tPH7QwCmfE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0tPH7QwCmfE/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0tPH7QwCmfE/hqdefault.jpg'" alt="故宮｜新住民文化導覽課程紀錄片" loading="lazy" decoding="async"><span class="cap">看片子｜故宮 新住民文化導覽課程紀錄片</span><span class="play">▶</span></a>
+  <div class="extras"><a class="film" href="https://www.youtube.com/watch?v=9nSgDjSPjxA" target="_blank" rel="noopener" data-title="故宮｜六支文物導覽片" title="故宮｜六支文物導覽片"><span class="th"><img src="https://i.ytimg.com/vi/9nSgDjSPjxA/mqdefault.jpg" alt="故宮｜六支文物導覽片" loading="lazy" decoding="async"></span></a><span class="lab">六支文物導覽片</span></div></div>
   <p class="lead">故宮想培訓一批新住民導覽老師，用母語為同鄉解說文物。<br><br>這次不是讓他們背稿，而是用自己的母文化和經歷去講。對同鄉來說，這樣比較好懂，也比較有共鳴。<br><br>真的有效嗎？</p>
   <button class="more" type="button" aria-expanded="false" aria-controls="b-c-npm">查看更多</button>
   <div class="post-body clamp" id="b-c-npm">
@@ -645,7 +664,7 @@ footer.copy a{color:#111;font-weight:700;font-size:14px;cursor:pointer;text-deco
     <p>所以我覺得這支片子要有個故事，故事要有主角，可是我訪談了七八個人，都不太對。</p>
     <p>後來，我終於問到一位住在彰化、清晨四五點就得出門來上課的越南姊妹。我隨口問她一句「一個人來不會無聊嗎？」，她竟然哭了......想知道怎麼回事，就去看影片吧！總之，我就這樣找到主角了！</p>
     <div class="record"><b>紀錄</b>很意外的，竟然得到休士頓國際影展的紀錄片類銀獎。後來其中幾位老師被文化部找去工作。</div>
-    <div class="record"><b>同時交付</b><a href="https://www.youtube.com/watch?v=9nSgDjSPjxA" target="_blank" rel="noopener">六支文物導覽片</a>，印尼語、泰語、越南語各兩支（獲休士頓國際影展成人教育類金獎），以及一支活動紀錄。</div>
+    <div class="record"><b>同時交付</b>六支文物導覽片，印尼語、泰語、越南語各兩支（獲休士頓國際影展成人教育類金獎），以及一支活動紀錄。</div>
   </div>
 </article>
 <article class="post fade" data-grp="proj" id="c-lib">
@@ -704,18 +723,19 @@ footer.copy a{color:#111;font-weight:700;font-size:14px;cursor:pointer;text-deco
 <article class="post fade" data-grp="people" id="c-axiu">
   <div class="tags"><span class="tag">人物介紹・教練形象</span></div>
   <header class="post-h"><div><h3>高爾夫教練阿修｜一隻不聽話的手</h3><span>與威傳媒合作製作</span></div></header>
-  <a class="thumb has t-b" href="https://www.youtube.com/watch?v=q5Ea1EWlsBQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/q5Ea1EWlsBQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/q5Ea1EWlsBQ/hqdefault.jpg'" alt="高爾夫教練阿修｜一隻不聽話的手" loading="lazy" decoding="async"><span class="cap">看片子｜一隻不聽話的手</span><span class="play">▶</span><span class="len">3:01</span></a>
+  <div class="media"><a class="thumb has t-b" href="https://www.youtube.com/watch?v=q5Ea1EWlsBQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/q5Ea1EWlsBQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/q5Ea1EWlsBQ/hqdefault.jpg'" alt="高爾夫教練阿修｜一隻不聽話的手" loading="lazy" decoding="async"><span class="cap">看片子｜一隻不聽話的手</span><span class="play">▶</span><span class="len">3:01</span></a>
+  <div class="extras"><a class="film v" href="https://youtube.com/shorts/LqLUJxuJzz8" target="_blank" rel="noopener" data-title="用手打、用身體打，差在哪裡？" title="用手打、用身體打，差在哪裡？"><span class="th"><img src="https://i.ytimg.com/vi/LqLUJxuJzz8/hqdefault.jpg" alt="用手打、用身體打，差在哪裡？" loading="lazy" decoding="async"></span></a><a class="film v" href="https://youtube.com/shorts/Z1thiwnA45E" target="_blank" rel="noopener" data-title="72歲，想打出72桿" title="72歲，想打出72桿"><span class="th"><img src="https://i.ytimg.com/vi/Z1thiwnA45E/hqdefault.jpg" alt="72歲，想打出72桿" loading="lazy" decoding="async"></span></a><a class="film v" href="https://youtube.com/shorts/TS1hedaxm28" target="_blank" rel="noopener" data-title="手不聽話的教練，怎麼教人打球？" title="手不聽話的教練，怎麼教人打球？"><span class="th"><img src="https://i.ytimg.com/vi/TS1hedaxm28/hqdefault.jpg" alt="手不聽話的教練，怎麼教人打球？" loading="lazy" decoding="async"></span></a><a class="film v" href="https://youtube.com/shorts/ve2GZcD7VyI" target="_blank" rel="noopener" data-title="久坐的人，先動開再打球" title="久坐的人，先動開再打球"><span class="th"><img src="https://i.ytimg.com/vi/ve2GZcD7VyI/hqdefault.jpg" alt="久坐的人，先動開再打球" loading="lazy" decoding="async"></span></a><span class="lab">直式短片 × 4</span></div></div>
   <p class="lead">打了很多年的球友，常常卡在同一個地方：手不聽話。<br>自己摸出來的動作，早就變成肌肉記憶，越想改越亂。<br>高爾夫是靠身體旋轉發力，這件事光用講的，很難懂。<br><br>阿修教練的手，是真的不聽話。<br>他是運動員出身，一場意外傷了正中神經，手感整個錯亂。<br>一個靠手吃飯的教練，只能把揮桿整個拆掉，重新學<span style="white-space:nowrap">用身體打。</span><br>這條路他走得比誰都辛苦，所以他知道卡住的人卡在哪裡。<br>可是用身體打的感覺，看得出來嗎？</p>
   <button class="more" type="button" aria-expanded="false" aria-controls="b-c-axiu">查看更多</button>
   <div class="post-body clamp" id="b-c-axiu">
     <p>我在片子裡把用手打和用身體打放在一起，差別一看就懂。<br>然後跟著他上課。他的學生金剛老爹，今年七十二歲，打了幾十年球，想打出人生第一場 Age Shoot，卻一直被手拖住。<br>片子裡拍到阿修一點一點帶他，直到老爹抓到那個感覺。</p>
-    <div class="record"><b>同時交付</b>直式短片 × 4<br><a href="https://youtube.com/shorts/LqLUJxuJzz8" target="_blank" rel="noopener">用手打、用身體打，差在哪裡？</a><br><a href="https://youtube.com/shorts/Z1thiwnA45E" target="_blank" rel="noopener">72歲，想打出72桿</a><br><a href="https://youtube.com/shorts/TS1hedaxm28" target="_blank" rel="noopener">手不聽話的教練，怎麼教人打球？</a><br><a href="https://youtube.com/shorts/ve2GZcD7VyI" target="_blank" rel="noopener">久坐的人，先動開再打球</a></div>
   </div>
 </article>
 <article class="post fade" data-grp="people" id="c-cpa">
   <div class="tags"><span class="tag">人物介紹・演講開場</span></div>
   <header class="post-h"><div><h3>會計師曾書薰｜陪客戶一起長大的會計師</h3><span>演講前播放的影片</span></div></header>
-  <a class="thumb has t-c" href="https://www.youtube.com/watch?v=Vol4B4Ucc9g" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Vol4B4Ucc9g/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Vol4B4Ucc9g/hqdefault.jpg'" alt="會計師曾書薰｜陪客戶一起長大的會計師" loading="lazy" decoding="async"><span class="cap">看片子｜會計師曾書薰</span><span class="play">▶</span><span class="len">2:54</span></a>
+  <div class="media"><a class="thumb has t-c" href="https://www.youtube.com/watch?v=Vol4B4Ucc9g" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Vol4B4Ucc9g/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Vol4B4Ucc9g/hqdefault.jpg'" alt="會計師曾書薰｜陪客戶一起長大的會計師" loading="lazy" decoding="async"><span class="cap">看片子｜會計師曾書薰</span><span class="play">▶</span><span class="len">2:54</span></a>
+  <div class="extras"><a class="film" href="https://www.youtube.com/watch?v=ojLpvMw4aVs" target="_blank" rel="noopener" data-title="會計師曾書薰｜短版" title="會計師曾書薰｜短版"><span class="th"><img src="https://i.ytimg.com/vi/ojLpvMw4aVs/mqdefault.jpg" alt="會計師曾書薰｜短版" loading="lazy" decoding="async"></span></a><span class="lab">短版 1:06</span></div></div>
   <p class="lead">她是我的好朋友，她想幫我，我也想幫她。<br><br>我想試著做專業人士的形象影片，她打算要去扶輪社演講。<br><br>所以我們開始合作。<br>講到會計師，幾乎都在做節稅和遺產傳承。<br>一開始，我們其實也想不到還能特別講什麼。<br>但我總覺得，曾書薰應該有得挖。<br><br>在後來實際拍攝的辦公室，我發現她有張與夥伴一起長跑的照片......<br>而這個樓中樓，是她與客戶共同使用的空間。她從這位客戶創業就開始陪，一路陪到營業額突破好幾億！<br>也就是說，她其實就是這位客戶的財務長，公司每長大一個階段，她都在。<br><br>所以新創企業找她，等於多了一位外面的財務長。</p>
   <button class="more" type="button" aria-expanded="false" aria-controls="b-c-cpa">查看更多</button>
   <div class="post-body clamp" id="b-c-cpa">
@@ -749,7 +769,8 @@ footer.copy a{color:#111;font-weight:700;font-size:14px;cursor:pointer;text-deco
 <article class="post has-foot fade" data-grp="long" id="c-5in">
   <div class="tags"><span class="tag">招生說明・家長溝通・學期紀錄</span><span class="tag">完整系列規劃</span></div>
   <header class="post-h"><div><h3>5IN 實驗教育機構｜一所新學校的完整系列</h3><span>前期形象影片，加上兩個學期的系列影片</span></div></header>
-  <a class="thumb has t-a" href="https://www.youtube.com/watch?v=bjZU9xXtfDI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/bjZU9xXtfDI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bjZU9xXtfDI/hqdefault.jpg'" alt="5IN 實驗教育機構｜一所新學校的完整系列" loading="lazy" decoding="async"><span class="cap">看片子｜5IN 實驗教育機構</span><span class="play">▶</span><span class="len">3:01</span></a>
+  <div class="media"><a class="thumb has t-a" href="https://www.youtube.com/watch?v=bjZU9xXtfDI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/bjZU9xXtfDI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bjZU9xXtfDI/hqdefault.jpg'" alt="5IN 實驗教育機構｜一所新學校的完整系列" loading="lazy" decoding="async"><span class="cap">看片子｜5IN 實驗教育機構</span><span class="play">▶</span><span class="len">3:01</span></a>
+  <div class="extras"><a class="film" href="https://www.youtube.com/watch?v=v7ZzWm5q0D0" target="_blank" rel="noopener" data-title="5IN 實驗教育機構｜短版" title="5IN 實驗教育機構｜短版"><span class="th"><img src="https://i.ytimg.com/vi/v7ZzWm5q0D0/mqdefault.jpg" alt="5IN 實驗教育機構｜短版" loading="lazy" decoding="async"></span></a><span class="lab">短版 1:09</span></div></div>
   <p class="lead">5IN 是 2025 年成立的實驗教育機構。我自己有兩個小孩，也很喜歡他們的理念：教孩子學會創造自己的未來。<br>而我也很感謝他們持續跟我合作，讓我有機會用一系列影片，讓他們的觀眾看懂：這裡到底怎麼教、跟其他實驗學校有什麼不一樣。<br><br>到現在至少做了二十二支片子，從不同角度回答這個問題。看的人有在校生家長、主管機關，還有正在找學校的家長。</p>
   <button class="more" type="button" aria-expanded="false" aria-controls="b-c-5in">查看更多</button>
   <div class="post-body clamp" id="b-c-5in">
