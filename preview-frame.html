@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>preview</title>
+<style>body{margin:0;background:#bbb;display:flex;gap:24px;justify-content:center}iframe{border:0;background:#fff;height:980px}</style>
+<body><script>
+var q=new URLSearchParams(location.search),w=q.get('w')||390,cs=(q.get('c')||'c-axiu').split(',');
+cs.forEach(function(c){var f=document.createElement('iframe');f.width=w;f.src='index.html#long';document.body.appendChild(f);
+f.onload=function(){setTimeout(function(){var d=f.contentDocument,W=f.contentWindow;W.selectGrpFor(c);if(q.get('open'))d.querySelector('#'+c+' .more').click();setTimeout(function(){W.scrollTo(0,d.getElementById(c).getBoundingClientRect().top+W.scrollY-(w>900?130:70));},300);},800);};});
+</script>
